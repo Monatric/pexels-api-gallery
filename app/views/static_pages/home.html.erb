@@ -2,6 +2,20 @@
 <p>Find me in app/views/static_pages/home.html.erb</p>
 <%= form_with url: home_path, method: :get do |form| %>
   <%= form.label :search, "Search photos with Pexels Collection" %>
-  <%= form.search_field :search %>
+  <%= form.search_field :search, { value: params[:search] } %>
   <%= form.submit "Search" %>
+<% end %>
+
+<% if params[:search].blank? %>
+  <p>Search for a Pexels collection using the collection's id!</p>
+<% elsif @photo_collection.empty? %>
+  <p>Collection not found. Try another collection id?</p>
+<% else %>
+  <% @photo_collection.each do |photo| %>
+    <div>
+      <img src="<%= photo.src["small"] %>" alt="">
+      <p>Source: <%= photo.src["original"] %></p>
+      <p>Photo by: <%= link_to photo.user.name, photo.user.url %></p>
+    </div>
+  <% end %>
 <% end %>
